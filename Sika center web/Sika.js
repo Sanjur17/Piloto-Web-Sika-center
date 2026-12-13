@@ -202,12 +202,7 @@ document.querySelectorAll("[data-close-quote]").forEach((button) => button.addEv
 
 sendQuoteButton.addEventListener("click", () => {
     closeQuote();
-    const interest = document.querySelector('select[name="interest"]');
-    interest.value = "Quiero cotizar varios productos";
-    document.querySelector('textarea[name="details"]').value = `Productos de interés: ${quote.join(", ")}`;
-    document.querySelector("#contact-form").scrollIntoView({ behavior: "smooth", block: "center" });
-    document.querySelector('input[name="name"]').focus({ preventScroll: true });
-    showToast("Tus productos ya están listados. Completa tus datos para terminar.");
+    window.location.href = `contactos.html?productos=${encodeURIComponent(quote.join(", "))}`;
 });
 
 menuToggle.addEventListener("click", () => {
@@ -227,12 +222,6 @@ mainNav.querySelectorAll("a").forEach((link) => {
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeQuote();
-});
-
-document.querySelector("#contact-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const feedback = document.querySelector("#form-feedback");
-    feedback.textContent = "Gracias. Tu consulta se validó, pero esta demo todavía no transmite datos. Conecta el formulario con el correo o WhatsApp de tu negocio para recibirla.";
 });
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
