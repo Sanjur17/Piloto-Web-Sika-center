@@ -45,17 +45,24 @@ img { display: block; max-width: 100%; }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand img { width: 55px; height: 55px; object-fit: contain; mix-blend-mode: multiply; }
-.brand__text { display: grid; gap: 1px; font-family: var(--display); font-size: 10px; font-weight: 800; letter-spacing: .18em; line-height: 1.4; }
+.brand__text { display: grid; gap: 1px; font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: .18em; line-height: 1.4; }
 .brand__text strong { color: var(--red); font-size: 9px; letter-spacing: .19em; }
-.main-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 52px); margin-left: auto; }
-.main-nav a { position: relative; padding: 8px 0; color: #565751; font-size: 12px; font-weight: 600; transition: color .2s ease; }
-.main-nav a::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 1px; background: var(--ink); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-.main-nav a:hover { color: var(--ink); }
-.main-nav a:hover::after { transform: scaleX(1); }
+.main-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; padding: 5px; border: 1px solid rgba(27,27,27,.1); border-radius: 999px; background: rgba(255,255,255,.32); }
+.main-nav a { position: relative; padding: 11px 15px; border-radius: 999px; color: #565751; font-size: 12px; font-weight: 600; transition: color .2s ease, background .2s ease; }
+.main-nav a::after { position: absolute; right: 15px; bottom: 6px; left: 15px; height: 2px; border-radius: 2px; background: var(--red); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.main-nav a:hover, .main-nav a.is-active { background: rgba(255,255,255,.64); color: var(--ink); }
+.main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); }
 .quote-button { min-height: 42px; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px; border: 1px solid #dcdad3; border-radius: 3px; background: transparent; cursor: pointer; font-size: 11px; font-weight: 700; transition: border-color .2s, background .2s; }
 .quote-button:hover { border-color: var(--ink); background: rgba(255,255,255,.65); }
 .quote-button__icon { font-size: 18px; font-weight: 400; }
 .quote-count { width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--yellow); font-size: 10px; }
+.main-nav .nav-quote { position: relative; min-height: 42px; margin-left: 4px; padding: 0 16px; overflow: hidden; border: 0; background: var(--ink); color: white; }
+.main-nav .nav-quote:hover { background: #333; color: white; transform: translateY(-1px); }
+.main-nav .nav-quote::before { position: absolute; top: -50%; bottom: -50%; left: -60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); content: ""; transform: skewX(-22deg); animation: nav-shine 4.5s ease-in-out infinite; }
+.main-nav .nav-quote::after { display: none; }
+.main-nav .nav-quote .quote-button__icon { color: var(--yellow); }
+.main-nav .nav-quote .quote-count { background: var(--yellow); color: var(--ink); }
+@keyframes nav-shine { 0%, 62% { left: -60%; } 82%, 100% { left: 125%; } }
 .menu-toggle { display: none; }
 
 .hero { position: relative; min-height: min(690px, calc(100svh - 118px)); min-height: clamp(590px, 68vw, 700px); overflow: hidden; background: #333; color: white; }
@@ -303,9 +310,8 @@ img { display: block; max-width: 100%; }
     .container { width: min(100% - 44px, 720px); }
     .header-inner { min-height: 72px; gap: 14px; }
     .brand img { width: 48px; height: 48px; }
-    .main-nav { gap: 20px; }
-    .main-nav a { font-size: 10px; }
-    .quote-button { padding-inline: 10px; font-size: 10px; }
+    .main-nav a { padding-inline: 11px; font-size: 10px; }
+    .main-nav .nav-quote { padding-inline: 12px; font-size: 10px; }
     .hero-note { right: 4%; width: 150px; min-height: 155px; padding: 18px; }
     .hero__copy { width: 68%; }
     .trust-strip__inner { grid-template-columns: 1fr 1fr; gap: 25px; padding-block: 25px; }
@@ -323,6 +329,18 @@ img { display: block; max-width: 100%; }
     .contact-layout { gap: 50px; }
 }
 
+@media (min-width: 651px) and (max-width: 760px) {
+    .menu-toggle { width: 38px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: auto; border: 0; background: transparent; cursor: pointer; }
+    .menu-toggle span { width: 20px; height: 1px; background: var(--ink); transition: transform .2s; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    .main-nav { position: absolute; top: calc(100% + 8px); right: 22px; left: 22px; display: grid; gap: 3px; margin: 0; padding: 0 10px; overflow: hidden; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 14px 35px rgba(27,27,27,.16); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: .2s; }
+    .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
+    .main-nav a { padding: 13px 12px; border-radius: 8px; font-size: 12px; }
+    .main-nav a::after { display: none; }
+    .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
+}
+
 @media (max-width: 650px) {
     html { scroll-padding-top: 72px; }
     .container { width: calc(100% - 38px); }
@@ -337,11 +355,11 @@ img { display: block; max-width: 100%; }
     .menu-toggle span { width: 20px; height: 1px; background: var(--ink); transition: transform .2s; }
     .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
     .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-    .main-nav { position: absolute; top: 100%; right: 0; left: 0; display: grid; gap: 0; padding: 0 19px; overflow: hidden; border-bottom: 0 solid var(--line); background: var(--paper); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: .2s; }
-    .main-nav.is-open { padding-block: 7px 13px; border-bottom-width: 1px; visibility: visible; opacity: 1; transform: translateY(0); }
-    .main-nav a { padding: 13px 0; border-top: 1px solid var(--line); font-size: 12px; }
+    .main-nav { position: absolute; top: calc(100% + 8px); right: 19px; left: 19px; display: grid; gap: 3px; margin: 0; padding: 0 10px; overflow: hidden; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 14px 35px rgba(27,27,27,.16); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: .2s; }
+    .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
+    .main-nav a { padding: 13px 12px; border-radius: 8px; font-size: 12px; }
     .main-nav a::after { display: none; }
-    .quote-button { min-height: 36px; gap: 5px; padding-inline: 8px; font-size: 9px; }
+    .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
     .quote-button__icon { font-size: 15px; }
     .quote-count { width: 17px; height: 17px; font-size: 8px; }
     .hero { min-height: 690px; }
@@ -433,6 +451,7 @@ img { display: block; max-width: 100%; }
     .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding-block: 13px; font-size: 7px; }
     .quote-drawer { padding: 25px 21px; }
     .product-dialog { padding: 34px 25px 26px; }
+    .sucursal { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -453,22 +472,25 @@ img { display: block; max-width: 100%; }
         <div class="header-inner container">
             <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
                 <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="72" height="72">
-                <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                <span class="brand__text">Grupo LyL</span>
+            </a>
+             <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+                <span class="sucursal">Sika Center Panamá </span>
+            </a>
+            <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+                <span class="sucursal">Sika Center Coronado </span>
+            </a>
+            <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+                <span class="sucursal">Sika Center David </span>
             </a>
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
                 <span></span><span></span>
             </button>
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-                <a href="#productos">Productos</a>
-                <a href="#soluciones">Soluciones</a>
-                <a href="nosotros.html">Nosotros</a>
-                <a href="contactos.html">Contacto</a>
+                <a class="is-active" href="#productos">Productos</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="contactos.html">Contactos</a>
             </nav>
-            <button class="quote-button" type="button" data-open-quote>
-                <span class="quote-button__icon" aria-hidden="true">＋</span>
-                <span>Mi cotización</span>
-                <span class="quote-count" aria-live="polite">0</span>
-            </button>
         </div>
     </header>
 
@@ -478,7 +500,7 @@ img { display: block; max-width: 100%; }
             <div class="hero__shade"></div>
             <div class="container hero__content">
                 <div class="hero__copy">
-                    <p class="eyebrow eyebrow--light"><span></span> SIKA CENTER PANAMÁ</p>
+                    <p class="eyebrow eyebrow--light"><span></span> Sika Center Panamá - Coronado - David</p>
                     <h1>Hagamos que<br>tu proyecto <em>perdure.</em></h1>
                     <p class="hero__description">Materiales de confianza, asesoría cercana y soluciones para construir mejor. Estamos contigo desde los cimientos hasta el último detalle.</p>
                     <div class="hero__actions">
@@ -690,7 +712,7 @@ img { display: block; max-width: 100%; }
             <div class="footer-brand">
                 <a class="brand brand--footer" href="#inicio" aria-label="Sika Center Panamá, inicio">
                     <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="64" height="64">
-                    <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                    <span class="brand__text">Grupo LyL</span>
                 </a>
                 <p>Construimos confianza.<br>En cada proyecto, en cada detalle.</p>
             </div>

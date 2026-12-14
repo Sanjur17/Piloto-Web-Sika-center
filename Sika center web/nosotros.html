@@ -33,13 +33,18 @@
         .brand img { width: 55px; height: 55px; object-fit: contain; mix-blend-mode: multiply; }
         .brand__text { display: grid; font-family: var(--display); font-size: 10px; font-weight: 800; letter-spacing: .18em; line-height: 1.4; }
         .brand__text strong { color: var(--red); font-size: 9px; }
-        .main-nav { display: flex; align-items: center; gap: 44px; margin-left: auto; }
-        .main-nav a { position: relative; padding: 8px 0; color: #565751; font-size: 12px; font-weight: 600; }
-        .main-nav a::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 1px; background: var(--ink); content: ""; transform: scaleX(0); transition: transform .25s; }
+        .main-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; padding: 5px; border: 1px solid rgba(27,27,27,.1); border-radius: 999px; background: rgba(255,255,255,.32); }
+        .main-nav a { position: relative; padding: 11px 15px; border-radius: 999px; color: #565751; font-size: 12px; font-weight: 600; transition: color .2s ease, background .2s ease; }
+        .main-nav a::after { position: absolute; right: 15px; bottom: 6px; left: 15px; height: 2px; border-radius: 2px; background: var(--red); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+        .main-nav a:hover, .main-nav a.is-active { background: rgba(255,255,255,.64); color: var(--ink); }
         .main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); }
-        .main-nav a.is-active { color: var(--ink); }
+        .main-nav .nav-quote { position: relative; min-height: 42px; display: inline-flex; align-items: center; gap: 9px; margin-left: 4px; padding: 0 16px; overflow: hidden; border: 0; border-radius: 999px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+        .main-nav .nav-quote:hover { background: #333; color: white; transform: translateY(-1px); }
+        .main-nav .nav-quote::before { position: absolute; top: -50%; bottom: -50%; left: -60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); content: ""; transform: skewX(-22deg); animation: nav-shine 4.5s ease-in-out infinite; }
+        .main-nav .nav-quote::after { display: none; }
+        .nav-quote__icon { color: var(--yellow); font-size: 18px; font-weight: 400; }
+        @keyframes nav-shine { 0%, 62% { left: -60%; } 82%, 100% { left: 125%; } }
         .menu-toggle { display: none; }
-        .quote-button { min-height: 42px; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px; border: 1px solid #dcdad3; border-radius: 3px; background: transparent; font-size: 11px; font-weight: 700; }
 
         .hero { position: relative; min-height: 500px; display: flex; align-items: end; overflow: hidden; background: #333 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=85") center 48%/cover no-repeat; color: white; }
         .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.12)), linear-gradient(0deg, rgba(0,0,0,.45), transparent 55%); content: ""; }
@@ -107,11 +112,21 @@
         @media (max-width: 900px) {
             .container { width: min(100% - 44px, 720px); }
             .header-inner { min-height: 72px; }
-            .main-nav { gap: 20px; }
+            .main-nav a { padding-inline: 11px; font-size: 10px; }
+            .main-nav .nav-quote { padding-inline: 12px; font-size: 10px; }
             .intro-layout, .history-layout { gap: 45px; }
             .stats { grid-template-columns: 1fr 1fr; }
             .stat:nth-child(2) { border-right: 1px solid rgba(255,255,255,.16); }
             .world-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 651px) and (max-width: 760px) {
+            .menu-toggle { width: 38px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: auto; border: 0; background: transparent; }
+            .menu-toggle span { width: 20px; height: 1px; background: var(--ink); }
+            .main-nav { position: absolute; top: calc(100% + 8px); right: 22px; left: 22px; display: grid; gap: 3px; margin: 0; padding: 0 10px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 14px 35px rgba(27,27,27,.16); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: .2s; }
+            .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
+            .main-nav a { padding: 13px 12px; border-radius: 8px; }
+            .main-nav a::after { display: none; }
+            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
         }
         @media (max-width: 650px) {
             .container { width: calc(100% - 38px); }
@@ -119,10 +134,11 @@
             .brand img { width: 43px; height: 43px; }
             .menu-toggle { width: 38px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; }
             .menu-toggle span { width: 20px; height: 1px; background: var(--ink); }
-            .main-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; margin: 0; padding: 7px 19px 13px; background: var(--paper); }
-            .main-nav.is-open { display: grid; }
-            .main-nav a { padding: 13px 0; border-top: 1px solid var(--line); }
-            .quote-button { display: none; }
+            .main-nav { position: absolute; top: calc(100% + 8px); right: 19px; left: 19px; display: grid; gap: 3px; margin: 0; padding: 0 10px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 14px 35px rgba(27,27,27,.16); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: .2s; }
+            .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
+            .main-nav a { padding: 13px 12px; border-radius: 8px; }
+            .main-nav a::after { display: none; }
+            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
             .hero { min-height: 420px; }
             .hero__content { padding-bottom: 48px; }
             .intro-section, .solutions-section { padding: 70px 0; }
@@ -136,6 +152,9 @@
             .world-card { min-height: 230px; }
             .footer-main { grid-template-columns: 1fr 1fr; }
         }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -145,16 +164,15 @@
                 <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="72" height="72">
                 <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
             </a>
-            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
                 <span></span><span></span>
             </button>
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="Sika-web.html#productos">Productos</a>
-                <a href="Sika-web.html#soluciones">Soluciones</a>
                 <a class="is-active" href="nosotros.html">Nosotros</a>
-                <a href="contactos.html">Contacto</a>
+                <a href="contactos.html">Contactos</a>
+                <a class="nav-quote" href="Sika-web.html?cotizacion=1" aria-label="Abrir mi cotización"><span class="nav-quote__icon" aria-hidden="true">＋</span>Mi cotización</a>
             </nav>
-            <a class="quote-button" href="Sika-web.html#productos">Ver productos <span aria-hidden="true">＋</span></a>
         </div>
     </header>
 
@@ -250,7 +268,15 @@
         menuToggle.addEventListener("click", () => {
             const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
             menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
             mainNav.classList.toggle("is-open", !isOpen);
+        });
+        mainNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+                mainNav.classList.remove("is-open");
+            });
         });
         document.querySelector("#current-year").textContent = new Date().getFullYear();
     </script>

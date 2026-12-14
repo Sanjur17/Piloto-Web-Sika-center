@@ -212,7 +212,7 @@ menuToggle.addEventListener("click", () => {
     mainNav.classList.toggle("is-open", !isOpen);
 });
 
-mainNav.querySelectorAll("a").forEach((link) => {
+mainNav.querySelectorAll("a, [data-open-quote]").forEach((link) => {
     link.addEventListener("click", () => {
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Abrir menú");
@@ -227,3 +227,5 @@ document.addEventListener("keydown", (event) => {
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 renderQuote();
 syncProductButtons();
+
+if (new URLSearchParams(window.location.search).has("cotizacion")) openQuote();
