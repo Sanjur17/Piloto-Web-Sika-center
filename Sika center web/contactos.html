@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffc510">
-    <meta name="description" content="Contáctanos. Sika Panamá ofrece asesoría técnica y comercial para tus proyectos de construcción e industria.">
-    <title>Contacto | Sika Panamá</title>
+    <meta name="description" content="Contáctanos. Grupo LyL ofrece asesoría técnica y comercial para tus proyectos de construcción e industria.">
+    <title>Contacto | Grupo LyL</title>
     <link rel="icon" type="image/webp" href="Sika_NoClaim_pos_rgb_mobile.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,12 +38,6 @@
         .main-nav a::after { position: absolute; right: 15px; bottom: 6px; left: 15px; height: 2px; border-radius: 2px; background: var(--red); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
         .main-nav a:hover, .main-nav a.is-active { background: rgba(255,255,255,.64); color: var(--ink); }
         .main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); }
-        .main-nav .nav-quote { position: relative; min-height: 42px; display: inline-flex; align-items: center; gap: 9px; margin-left: 4px; padding: 0 16px; overflow: hidden; border: 0; border-radius: 999px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
-        .main-nav .nav-quote:hover { background: #333; color: white; transform: translateY(-1px); }
-        .main-nav .nav-quote::before { position: absolute; top: -50%; bottom: -50%; left: -60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); content: ""; transform: skewX(-22deg); animation: nav-shine 4.5s ease-in-out infinite; }
-        .main-nav .nav-quote::after { display: none; }
-        .nav-quote__icon { color: var(--yellow); font-size: 18px; font-weight: 400; }
-        @keyframes nav-shine { 0%, 62% { left: -60%; } 82%, 100% { left: 125%; } }
         .menu-toggle { display: none; }
 
         .hero { min-height: 360px; display: flex; align-items: end; background: #333 url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat; color: white; }
@@ -58,7 +52,7 @@
         .hero p { max-width: 620px; margin: 20px 0 0; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.8; }
 
         .contact-section { padding: 105px 0; }
-        .contact-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(55px, 10vw, 130px); }
+        .contact-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(35px, 7vw, 85px); }
         .contact-copy h2 { margin: 0; font-family: var(--display); font-size: clamp(42px, 5vw, 62px); letter-spacing: -.065em; line-height: 1.03; }
         .contact-copy h2 em { font-weight: 500; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: .12em; text-underline-offset: .1em; }
         .contact-copy > p:not(.eyebrow) { max-width: 360px; margin: 20px 0 30px; color: var(--muted); font-size: 12px; line-height: 1.8; }
@@ -68,16 +62,13 @@
         .contact-item span { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); font-size: 11px; }
         .contact-item strong { display: block; font-size: 10px; }
         .contact-item a, .contact-item small { color: var(--muted); font-size: 11px; }
-        .contact-form { display: grid; gap: 17px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .contact-form label { display: grid; gap: 8px; font-size: 10px; font-weight: 700; }
-        .contact-form label > span { color: #96968f; font-size: 9px; font-weight: 400; }
-        .contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #e2e0d9; outline: none; background: rgba(255,255,255,.58); color: var(--ink); font-size: 10px; }
-        .contact-form textarea { min-height: 100px; padding-block: 11px; resize: vertical; }
-        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: #987100; box-shadow: 0 0 0 3px rgba(255,197,16,.2); }
-        .button { min-height: 51px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; width: fit-content; padding: 0 20px; border: 0; background: var(--ink); color: white; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .form-feedback { min-height: 16px; margin: 0; color: #3e7048; font-size: 10px; }
-
+        .branch-panel { padding-top: 5px; }
+        .branch-panel h2 { margin: 0; font-family: var(--display); font-size: clamp(23px, 2.5vw, 31px); font-weight: 700; line-height: 1.15; }
+        .branch-panel > p:not(.eyebrow) { margin: 12px 0 20px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+        .branch-buttons { display: grid; gap: 10px; }
+        .branch-button { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid #e2e0d9; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 700; transition: background .2s, color .2s, border-color .2s; }
+        .branch-button:hover { border-color: var(--ink); background: var(--ink); color: white; }
+        .branch-button span { font-size: 17px; font-weight: 400; }
         .site-footer { padding: 53px 0 0; background: #1b1b1b; color: white; }
         .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr .65fr; gap: 35px; padding-bottom: 45px; }
         .brand--footer img { width: 51px; height: 51px; }
@@ -97,8 +88,8 @@
             .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
             .main-nav a { padding: 13px 12px; border-radius: 8px; }
             .main-nav a::after { display: none; }
-            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
-            .contact-layout { gap: 50px; }
+            .contact-layout { grid-template-columns: 1fr; gap: 38px; }
+            .branch-panel { max-width: 560px; }
             .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
             .footer-brand { grid-column: span 2; }
         }
@@ -112,14 +103,11 @@
             .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
             .main-nav a { padding: 13px 12px; border-radius: 8px; }
             .main-nav a::after { display: none; }
-            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
             .hero, .hero-inner { min-height: 300px; }
             .hero::before { height: 300px; }
             .hero-inner { padding-bottom: 45px; }
             .hero h1 { font-size: clamp(36px, 10vw, 48px); }
             .contact-section { padding: 70px 0; }
-            .contact-layout { grid-template-columns: 1fr; gap: 40px; }
-            .form-row { grid-template-columns: 1fr; }
             .footer-main { grid-template-columns: 1fr 1fr; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -132,14 +120,13 @@
         <div class="header-inner container">
             <a class="brand" href="Sika-web.html" aria-label="Sika Center Panamá, inicio">
                 <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="72" height="72">
-                <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                <span class="brand__text">Grupo LyL</span>
             </a>
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="Sika-web.html#productos">Productos</a>
                 <a href="nosotros.html">Nosotros</a>
                 <a class="is-active" href="contactos.html">Contactos</a>
-                <a class="nav-quote" href="Sika-web.html?cotizacion=1" aria-label="Abrir mi cotización"><span class="nav-quote__icon" aria-hidden="true">＋</span>Mi cotización</a>
             </nav>
         </div>
     </header>
@@ -160,30 +147,21 @@
                     <h2>Hablemos de <em>tu proyecto</em></h2>
                     <p>Comunícate con nuestro equipo para recibir atención técnica y comercial para construcción e industria.</p>
                     <div class="contact-items">
-                        <div class="contact-item"><span>☎</span><div><strong>Teléfono</strong><a href="tel:+5072714727">+507 271-4727</a></div></div>
+                        <div class="contact-item"><span>☎</span><div><strong>Teléfono del equipo técnico</strong><a href="tel:+5072714727">+507 </a></div></div>
                         <div class="contact-item"><span>◫</span><div><strong>Distribuidores Sika</strong><a href="https://pan.sika.com/es/puntos-de-venta.html" target="_blank" rel="noopener">Encuentra un punto de venta</a></div></div>
-                        <div class="contact-item"><span>✉</span><div><strong>Newsletter</strong><a href="https://www2.sika-go.com/l/654023/2018-12-18/3wcktgz" target="_blank" rel="noopener">Suscribirse</a></div></div>
+                        <div class="contact-item"><span>✉</span><div><strong>Correo electrónico del equipo técnico</strong><a href="https://www2.sika-go.com/l/654023/2018-12-18/3wcktgz" target="_blank" rel="noopener">Envianos un mensaje</a></div></div>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form">
-                    <div class="form-row">
-                        <label>Tu nombre<input name="name" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required></label>
-                        <label>Tu teléfono<input name="phone" type="tel" placeholder="+507 6000 0000" autocomplete="tel" required></label>
+                <div class="branch-panel">
+                    <p class="eyebrow"><span></span> NUESTRAS SUCURSALES</p>
+                    <h2>Encuentra tu Sika Center</h2>
+                    <p>Elige una sucursal para conocer sus soluciones y opciones de contacto.</p>
+                    <div class="branch-buttons">
+                        <a class="branch-button" href="sika-center-panama.html">Sika Center Panamá <span aria-hidden="true">↗</span></a>
+                        <a class="branch-button" href="sika-center-coronado.html">Sika Center Coronado <span aria-hidden="true">↗</span></a>
+                        <a class="branch-button" href="sika-center-david.html">Sika Center David <span aria-hidden="true">↗</span></a>
                     </div>
-                    <label>Correo electrónico <span>(opcional)</span><input name="email" type="email" placeholder="tunombre@correo.com" autocomplete="email"></label>
-                    <label>¿En qué podemos ayudarte?
-                        <select name="interest" required>
-                            <option value="" disabled selected>Selecciona una opción</option>
-                            <option>Estoy buscando un producto</option>
-                            <option>Necesito asesoría para mi proyecto</option>
-                            <option>Quiero cotizar varios productos</option>
-                            <option>Otro motivo</option>
-                        </select>
-                    </label>
-                    <label>Cuéntanos un poco más <span>(opcional)</span><textarea name="details" rows="4" placeholder="Describe tu proyecto o los productos que buscas."></textarea></label>
-                    <button class="button" type="submit">Enviar mi consulta <span>↗</span></button>
-                    <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
-                </form>
+                </div>
             </div>
         </section>
     </main>
@@ -191,16 +169,16 @@
     <footer class="site-footer">
         <div class="container footer-main">
             <div class="footer-brand">
-                <a class="brand brand--footer" href="Sika-web.html" aria-label="Sika Center Panamá, inicio">
+                <a class="brand brand--footer" href="Sika-web.html" aria-label="Grupo LyL, inicio">
                     <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="64" height="64">
-                    <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                    <span class="brand__text">Grupo LyL</span>
                 </a>
                 <p>Construimos confianza.<br>En cada proyecto, en cada detalle.</p>
             </div>
             <div class="footer-column"><strong>EXPLORA</strong><a href="Sika-web.html#productos">Productos</a><a href="Sika-web.html#soluciones">Soluciones</a><a href="nosotros.html">Nosotros</a></div>
             <div class="footer-column"><strong>HABLEMOS</strong><a href="contactos.html">Contáctanos</a><a href="Sika-web.html#asesoria">Asesoría</a><a href="#inicio">Volver arriba ↑</a></div>
         </div>
-        <div class="container footer-bottom"><span>© <span id="current-year"></span> Sika Center Panamá. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas.</span></div>
+        <div class="container footer-bottom"><span>© <span id="current-year"></span> Grupo LyL. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas.</span></div>
     </footer>
 
     <script>
@@ -220,17 +198,6 @@
             });
         });
 
-        const params = new URLSearchParams(window.location.search);
-        const products = params.get("productos");
-        if (products) {
-            document.querySelector('select[name="interest"]').value = "Quiero cotizar varios productos";
-            document.querySelector('textarea[name="details"]').value = `Productos de interés: ${products}`;
-        }
-
-        document.querySelector("#contact-form").addEventListener("submit", (event) => {
-            event.preventDefault();
-            document.querySelector("#form-feedback").textContent = "Gracias. Tu consulta fue preparada. Conecta este formulario con tu correo o WhatsApp empresarial antes de publicarlo.";
-        });
         document.querySelector("#current-year").textContent = new Date().getFullYear();
     </script>
 </body>

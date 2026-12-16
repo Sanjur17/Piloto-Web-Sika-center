@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffc510">
-    <meta name="description" content="Conoce Sika Panamá: historia, objetivos, logros y soluciones para construcción e industria.">
-    <title>Sika Panamá | Somos Sika</title>
+    <meta name="description" content="Conoce Grupo LyL: historia, objetivos, logros y soluciones para construcción e industria.">
+    <title>Grupo LyL</title>
     <link rel="icon" type="image/webp" href="Sika_NoClaim_pos_rgb_mobile.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,12 +38,6 @@
         .main-nav a::after { position: absolute; right: 15px; bottom: 6px; left: 15px; height: 2px; border-radius: 2px; background: var(--red); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
         .main-nav a:hover, .main-nav a.is-active { background: rgba(255,255,255,.64); color: var(--ink); }
         .main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); }
-        .main-nav .nav-quote { position: relative; min-height: 42px; display: inline-flex; align-items: center; gap: 9px; margin-left: 4px; padding: 0 16px; overflow: hidden; border: 0; border-radius: 999px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
-        .main-nav .nav-quote:hover { background: #333; color: white; transform: translateY(-1px); }
-        .main-nav .nav-quote::before { position: absolute; top: -50%; bottom: -50%; left: -60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); content: ""; transform: skewX(-22deg); animation: nav-shine 4.5s ease-in-out infinite; }
-        .main-nav .nav-quote::after { display: none; }
-        .nav-quote__icon { color: var(--yellow); font-size: 18px; font-weight: 400; }
-        @keyframes nav-shine { 0%, 62% { left: -60%; } 82%, 100% { left: 125%; } }
         .menu-toggle { display: none; }
 
         .hero { position: relative; min-height: 500px; display: flex; align-items: end; overflow: hidden; background: #333 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=85") center 48%/cover no-repeat; color: white; }
@@ -118,7 +112,6 @@
             .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
             .main-nav a { padding: 13px 12px; border-radius: 8px; }
             .main-nav a::after { display: none; }
-            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
             .intro-layout, .history-layout { gap: 45px; }
             .stats { grid-template-columns: 1fr 1fr; }
             .stat:nth-child(2) { border-right: 1px solid rgba(255,255,255,.16); }
@@ -136,7 +129,6 @@
             .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
             .main-nav a { padding: 13px 12px; border-radius: 8px; }
             .main-nav a::after { display: none; }
-            .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
             .hero { min-height: 420px; }
             .hero__content { padding-bottom: 48px; }
             .intro-section, .solutions-section { padding: 70px 0; }
@@ -153,6 +145,7 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
+        .info { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.95; }
     </style>
 </head>
 <body>
@@ -160,7 +153,7 @@
         <div class="header-inner container">
             <a class="brand" href="Sika-web.html" aria-label="Sika Center Panamá, inicio">
                 <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="72" height="72">
-                <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                <span class="brand__text">Grupo LyL </span>
             </a>
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
                 <span></span><span></span>
@@ -169,7 +162,6 @@
                 <a href="Sika-web.html#productos">Productos</a>
                 <a class="is-active" href="nosotros.html">Nosotros</a>
                 <a href="contactos.html">Contactos</a>
-                <a class="nav-quote" href="Sika-web.html?cotizacion=1" aria-label="Abrir mi cotización"><span class="nav-quote__icon" aria-hidden="true">＋</span>Mi cotización</a>
             </nav>
         </div>
     </header>
@@ -177,8 +169,8 @@
     <main>
         <section class="hero">
             <div class="container hero__content">
-                <p class="eyebrow eyebrow--light"><span></span> SOMOS SIKA</p>
-                <h1>Sika <em>Panamá</em></h1>
+                <p class="eyebrow eyebrow--light"><span></span> SOMOS GRUPO LYL</p>
+                <h1>Grupo LyL</h1>
                 <p>Soluciones innovadoras y de alta calidad respaldadas por la experiencia y tecnología de Sika.</p>
             </div>
         </section>
@@ -189,14 +181,23 @@
                 <div class="section-copy">
                     <p class="eyebrow"><span></span> NUESTRA HISTORIA EN PANAMÁ</p>
                     <h2>Su mejor aliado <em>en la construcción</em></h2>
-                    <p>Sika Panamá S.A. fue fundada en febrero de 2001 en la ciudad de Panamá y forma parte integral de un grupo de compañías con soluciones innovadoras y de alta calidad dentro de la corporación Sika AG.</p>
-                    <p>Contamos con más de 19 años de experiencia en el mercado panameño, ofreciendo asesoría técnica y comercial respaldada por una amplia variedad de productos y soluciones efectivas e innovadoras reconocidas mundialmente en el área industrial y de construcción.</p>
                     <div class="intro-points">
-                        <div><span>01</span><strong>Primera planta de aditivos para concreto, instalada en septiembre de 2010</strong></div>
-                        <div><span>02</span><strong>Planta de acrílicos inaugurada a mediados de 2017</strong></div>
-                        <div><span>03</span><strong>Red nacional de distribuidores y aplicadores capacitados</strong></div>
+                        <div><span>01</span><strong>Misión</strong></div>
+                        <p class ="info">Brindar productos y soluciones para el sector de la construcción, respaldados por marcas de calidad, un servicio cercano y el compromiso de satisfacer las necesidades de nuestros clientes.</p>
+                        <div><span>02</span><strong>Visión</strong></div>
+                        <p class ="info">Consolidarnos como una empresa referente en el mercado panameño de productos para la construcción, reconocida por nuestra experiencia, confianza, calidad y compromiso con nuestros clientes.</p>
+                        <div><span>03</span><strong>Reseña histórica</strong></div>
+                        <p class ="info">L Y L Constructions Supply, Inc. es una empresa panameña fundada en febrero de 2006 por el empresario Alberto Licona Herrera, dedicada a la comercialización y distribución de aditivos, materiales especializados y soluciones para la industria de la construcción.
+
+A lo largo de sus 20 años de trayectoria, la empresa ha logrado consolidarse en el mercado panameño, creciendo de manera sostenida y expandiendo sus operaciones. Actualmente cuenta con tres sucursales en Ciudad de Panamá y Panamá Oeste, y se encuentra en proceso de expansión hacia la provincia de Chiriquí, con la próxima apertura de su cuarta sucursal en David.
+
+En estas 2 décadas, L Y L Constructions Supply ha participado en importantes proyectos de infraestructura, construcción, desarrollo portuario e industrial en Panamá, contribuyendo mediante el suministro de productos especializados para obras de gran envergadura, incluyendo proyectos relacionados con el Canal de Panamá y el Tercer Puente sobre el Canal.
+
+Asimismo, mantiene relaciones comerciales de largo plazo con clientes de sectores estratégicos, brindando suministro para trabajos de mantenimiento recurrente en instalaciones como las esclusas del Canal de Panamá, hoteles y otros proyectos comerciales e industriales.
+
+Su trayectoria se ha consolidado gracias a la confianza de sus clientes, la calidad de las marcas que representa, su compromiso con el servicio y su capacidad de ofrecer soluciones que respondan a las exigencias del sector construcción, continuando su crecimiento y expansión en el mercado panameño.</p>
                     </div>
-                    <a class="button" href="contactos.html">Conoce nuestro equipo <span aria-hidden="true">→</span></a>
+                    <a class="button" href="Sucursales.html">Conoce nuestro equipo <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -220,7 +221,7 @@
             <div class="container history-layout">
                 <div class="history-copy">
                     <p class="eyebrow"><span></span> OBJETIVO Y SOLUCIONES</p>
-                    <h2>Sika ofrece soluciones <em>totales</em></h2>
+                    <h2>Grupo LyL ofrece soluciones <em>totales</em></h2>
                     <p>Construir una relación duradera con nuestros clientes, en diversos segmentos, basada en el servicio especializado con soluciones respaldadas por los mejores materiales y la experiencia de una extensa cartera de proyectos exitosos y representativos.</p>
                     <p>Desde cimentaciones hasta acabados de obra, empezamos por el diseño de especificaciones adecuadas y funcionales para las necesidades particulares de cada proyecto o proceso.</p>
                     <p>Desarrollamos productos y sistemas innovadores para los mercados de construcción e industria. Nuestra red cuenta con más de 20 centros tecnológicos globales enfocados en investigación a largo plazo, optimizando costos y ofreciendo excelente calidad.</p>
@@ -232,12 +233,12 @@
         <section class="world-section">
             <div class="container">
                 <div class="world-heading">
-                    <div><p class="eyebrow"><span></span> EL UNIVERSO SIKA</p><h2>Mundo Sika</h2></div>
+                    <div><p class="eyebrow"><span></span> EL UNIVERSO GRUPO LYL</p><h2>Mundo Grupo LyL</h2></div>
                     <a class="button" href="https://www.sika.com" target="_blank" rel="noopener">Visitar Sika global <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="world-grid">
-                    <article class="world-card"><small>HISTORIA</small><h3>La historia de Sika</h3><p>El inicio y el desarrollo de una empresa global.</p></article>
-                    <article class="world-card"><small>CARRERA</small><h3>Trabaja en Sika</h3><p>Conoce el éxito de nuestros trabajadores.</p></article>
+                    <article class="world-card"><small>HISTORIA</small><h3>La historia de Grupo LyL</h3><p>El inicio y el desarrollo de una empresa global.</p></article>
+                    <article class="world-card"><small>CARRERA</small><h3>Trabaja en Grupo LyL</h3><p>Conoce el éxito de nuestros trabajadores.</p></article>
                     <article class="world-card"><small>PROPÓSITO Y MARCA</small><h3>Marca y filosofía Sika</h3><p>Los valores que guían nuestra compañía.</p></article>
                     <article class="world-card"><small>SOSTENIBILIDAD</small><h3>Soluciones responsables</h3><p>Innovación con compromiso ambiental.</p></article>
                 </div>
@@ -248,16 +249,16 @@
     <footer class="site-footer">
         <div class="container footer-main">
             <div class="footer-brand">
-                <a class="brand brand--footer" href="Sika-web.html" aria-label="Sika Center Panamá, inicio">
-                    <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="64" height="64">
-                    <span class="brand__text">CENTER <strong>PANAMÁ</strong></span>
+                <a class="brand brand--footer" href="Sika-web.html" aria-label="Grupo LyL, inicio">
+                    <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Grupo LyL" width="64" height="64">
+                    <span class="brand__text">Grupo LyL</span>
                 </a>
                 <p>Construimos confianza.<br>En cada proyecto, en cada detalle.</p>
             </div>
             <div class="footer-column"><strong>EXPLORA</strong><a href="Sika-web.html#productos">Productos</a><a href="Sika-web.html#soluciones">Soluciones</a><a href="nosotros.html">Nosotros</a></div>
             <div class="footer-column"><strong>HABLEMOS</strong><a href="contactos.html">Contáctanos</a><a href="Sika-web.html#asesoria">Asesoría</a><a href="#inicio">Volver arriba ↑</a></div>
         </div>
-        <div class="container footer-bottom"><span>© <span id="current-year"></span> Sika Center Panamá. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas.</span></div>
+        <div class="container footer-bottom"><span>© <span id="current-year"></span> Grupo LyL. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas.</span></div>
     </footer>
 
     <script>

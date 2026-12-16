@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f7f6f2">
-    <meta name="description" content="Soluciones Sika para construir, reparar y proteger. Encuentra productos y asesoría experta en Sika Center Panamá.">
-    <title>Sika Center Panamá | Construimos confianza</title>
+    <meta name="description" content="Soluciones Grupo LyL para construir, reparar y proteger. Encuentra productos y asesoría experta en Grupo LyL.">
+    <title>Grupo LyL | Construimos confianza</title>
     <link rel="icon" type="image/webp" href="Sika_NoClaim_pos_rgb_mobile.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,13 +56,6 @@ img { display: block; max-width: 100%; }
 .quote-button:hover { border-color: var(--ink); background: rgba(255,255,255,.65); }
 .quote-button__icon { font-size: 18px; font-weight: 400; }
 .quote-count { width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--yellow); font-size: 10px; }
-.main-nav .nav-quote { position: relative; min-height: 42px; margin-left: 4px; padding: 0 16px; overflow: hidden; border: 0; background: var(--ink); color: white; }
-.main-nav .nav-quote:hover { background: #333; color: white; transform: translateY(-1px); }
-.main-nav .nav-quote::before { position: absolute; top: -50%; bottom: -50%; left: -60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); content: ""; transform: skewX(-22deg); animation: nav-shine 4.5s ease-in-out infinite; }
-.main-nav .nav-quote::after { display: none; }
-.main-nav .nav-quote .quote-button__icon { color: var(--yellow); }
-.main-nav .nav-quote .quote-count { background: var(--yellow); color: var(--ink); }
-@keyframes nav-shine { 0%, 62% { left: -60%; } 82%, 100% { left: 125%; } }
 .menu-toggle { display: none; }
 
 .hero { position: relative; min-height: min(690px, calc(100svh - 118px)); min-height: clamp(590px, 68vw, 700px); overflow: hidden; background: #333; color: white; }
@@ -317,7 +310,6 @@ img { display: block; max-width: 100%; }
     .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
     .main-nav a { padding: 13px 12px; border-radius: 8px; font-size: 12px; }
     .main-nav a::after { display: none; }
-    .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
     .brand img { width: 48px; height: 48px; }
     .hero-note { right: 4%; width: 150px; min-height: 155px; padding: 18px; }
     .hero__copy { width: 68%; }
@@ -358,7 +350,6 @@ img { display: block; max-width: 100%; }
     .main-nav.is-open { padding-block: 9px; visibility: visible; opacity: 1; transform: translateY(0); }
     .main-nav a { padding: 13px 12px; border-radius: 8px; font-size: 12px; }
     .main-nav a::after { display: none; }
-    .main-nav .nav-quote { justify-content: flex-start; min-height: 44px; margin: 5px 0 0; padding-inline: 12px; font-size: 11px; }
     .quote-button__icon { font-size: 15px; }
     .quote-count { width: 17px; height: 17px; font-size: 8px; }
     .hero { min-height: 690px; }
@@ -458,7 +449,239 @@ img { display: block; max-width: 100%; }
 }
 
     </style>
-    <script src="Sika.js" defer></script>
+    <script>
+const productGrid = document.querySelector("#product-grid");
+const searchInput = document.querySelector("#product-search");
+const resultMessage = document.querySelector("#results-message");
+const emptyState = document.querySelector("#empty-state");
+const quoteDrawer = document.querySelector("#quote-drawer");
+const quoteBackdrop = document.querySelector(".quote-backdrop");
+const quoteItems = document.querySelector("#quote-items");
+const quoteEmpty = document.querySelector("#quote-empty");
+const sendQuoteButton = document.querySelector("#send-quote");
+const toast = document.querySelector("#toast");
+const productDialog = document.querySelector("#product-dialog");
+const dialogTitle = document.querySelector("#dialog-title");
+const dialogDescription = document.querySelector("#dialog-description");
+const dialogAddButton = document.querySelector("#dialog-add");
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#main-nav");
+const quoteStorageKey = "sika-center-quote";
+
+const products = [...document.querySelectorAll(".product-card")];
+const categoryButtons = [...document.querySelectorAll(".filter-chip")];
+const validCategories = new Set(["todos", ...products.map((product) => product.dataset.category)]);
+let activeCategory = "todos";
+let quote = loadQuote();
+let activeDialogProduct = "";
+let toastTimeout;
+
+function loadQuote() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(quoteStorageKey) || "[]");
+        return Array.isArray(saved) ? saved.filter((name) => products.some((product) => product.dataset.name.includes(name.toLowerCase()))) : [];
+    } catch (error) {
+        console.warn("No se pudo recuperar la cotización guardada.", error);
+        return [];
+    }
+}
+
+function saveQuote() {
+    try {
+        localStorage.setItem(quoteStorageKey, JSON.stringify(quote));
+    } catch (error) {
+        console.warn("No se pudo guardar la cotización en este navegador.", error);
+    }
+}
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+}
+
+function renderQuote() {
+    document.querySelectorAll(".quote-count").forEach((count) => {
+        count.textContent = String(quote.length);
+    });
+    quoteItems.replaceChildren();
+
+    quote.forEach((name) => {
+        const item = document.createElement("li");
+        item.className = "quote-item";
+        const productName = document.createElement("strong");
+        productName.textContent = name;
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Quitar";
+        removeButton.setAttribute("aria-label", `Quitar ${name} de la cotización`);
+        removeButton.addEventListener("click", () => {
+            quote = quote.filter((product) => product !== name);
+            saveQuote();
+            renderQuote();
+            syncProductButtons();
+        });
+        item.append(productName, removeButton);
+        quoteItems.append(item);
+    });
+
+    quoteEmpty.hidden = quote.length > 0;
+    quoteItems.hidden = quote.length === 0;
+    sendQuoteButton.disabled = quote.length === 0;
+}
+
+function syncProductButtons() {
+    document.querySelectorAll("[data-add-product]").forEach((button) => {
+        const isAdded = quote.includes(button.dataset.addProduct);
+        button.classList.toggle("is-added", isAdded);
+        button.textContent = isAdded ? "✓" : "＋";
+        button.setAttribute(
+            "aria-label",
+            `${isAdded ? "Quitar" : "Agregar"} ${button.dataset.addProduct} ${isAdded ? "de" : "a"} mi cotización`
+        );
+    });
+}
+
+function updateProducts() {
+    const searchTerm = searchInput.value.trim().toLocaleLowerCase("es");
+    let visibleCount = 0;
+
+    products.forEach((product) => {
+        const matchesCategory = activeCategory === "todos" || product.dataset.category === activeCategory;
+        const matchesSearch = !searchTerm || product.dataset.name.toLocaleLowerCase("es").includes(searchTerm);
+        const isVisible = matchesCategory && matchesSearch;
+        product.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+    });
+
+    emptyState.hidden = visibleCount > 0;
+    resultMessage.textContent = searchTerm ? `${visibleCount} ${visibleCount === 1 ? "producto encontrado" : "productos encontrados"}` : "";
+}
+
+function openQuote() {
+    quoteDrawer.classList.add("is-open");
+    quoteBackdrop.classList.add("is-open");
+    quoteDrawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("drawer-open");
+    quoteDrawer.querySelector(".drawer-close").focus();
+}
+
+function closeQuote() {
+    quoteDrawer.classList.remove("is-open");
+    quoteBackdrop.classList.remove("is-open");
+    quoteDrawer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+}
+
+function addProduct(name) {
+    if (!name || quote.includes(name)) {
+        showToast("Ese producto ya está en tu cotización.");
+        return;
+    }
+    quote.push(name);
+    saveQuote();
+    renderQuote();
+    syncProductButtons();
+    showToast(`${name} se agregó a tu cotización.`);
+}
+
+categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        categoryButtons.forEach((categoryButton) => {
+            const isActive = categoryButton === button;
+            categoryButton.classList.toggle("is-active", isActive);
+            categoryButton.setAttribute("aria-pressed", String(isActive));
+        });
+        updateProducts();
+    });
+});
+
+searchInput.addEventListener("input", updateProducts);
+document.querySelector("[data-reset-search]").addEventListener("click", () => {
+    searchInput.value = "";
+    activeCategory = "todos";
+    categoryButtons.forEach((button) => {
+        const isActive = button.dataset.filter === "todos";
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+    updateProducts();
+});
+
+document.querySelectorAll("[data-add-product]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const name = button.dataset.addProduct;
+        if (quote.includes(name)) {
+            quote = quote.filter((product) => product !== name);
+            saveQuote();
+            renderQuote();
+            syncProductButtons();
+            showToast(`${name} se quitó de tu cotización.`);
+            return;
+        }
+        addProduct(name);
+    });
+});
+
+document.querySelectorAll("[data-product-info]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const card = button.closest(".product-card");
+        activeDialogProduct = card.querySelector("[data-add-product]").dataset.addProduct;
+        dialogTitle.textContent = button.dataset.productInfo;
+        dialogDescription.textContent = card.querySelector(".product-card__body > p:not(.product-category)").textContent;
+        dialogAddButton.textContent = quote.includes(activeDialogProduct) ? "Quitar de mi cotización −" : "Agregar a mi cotización ＋";
+        productDialog.showModal();
+    });
+});
+
+dialogAddButton.addEventListener("click", () => {
+    if (quote.includes(activeDialogProduct)) {
+        quote = quote.filter((name) => name !== activeDialogProduct);
+        saveQuote();
+        renderQuote();
+        syncProductButtons();
+        showToast(`${activeDialogProduct} se quitó de tu cotización.`);
+    } else {
+        addProduct(activeDialogProduct);
+    }
+    productDialog.close();
+});
+
+document.querySelectorAll("[data-open-quote]").forEach((button) => button.addEventListener("click", openQuote));
+document.querySelectorAll("[data-close-quote]").forEach((button) => button.addEventListener("click", closeQuote));
+
+sendQuoteButton.addEventListener("click", () => {
+    closeQuote();
+    window.location.href = `contactos.html?productos=${encodeURIComponent(quote.join(", "))}`;
+});
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+    mainNav.classList.toggle("is-open", !isOpen);
+});
+
+mainNav.querySelectorAll("a, [data-open-quote]").forEach((link) => {
+    link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+        mainNav.classList.remove("is-open");
+    });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeQuote();
+});
+
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+renderQuote();
+syncProductButtons();
+
+if (new URLSearchParams(window.location.search).has("cotizacion")) openQuote();
+    </script>
 </head>
 <body>
     <div class="announcement">
@@ -473,13 +696,13 @@ img { display: block; max-width: 100%; }
                 <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="72" height="72">
                 <span class="brand__text">Grupo LyL</span>
             </a>
-             <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+             <a class="brand" href="sika-center-panama.html" aria-label="Sika Center Panamá, inicio">
                 <span class="sucursal">Sika Center Panamá </span>
             </a>
-            <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+            <a class="brand" href="sika-center-coronado.html" aria-label="Sika Center Panamá, inicio">
                 <span class="sucursal">Sika Center Coronado </span>
             </a>
-            <a class="brand" href="#inicio" aria-label="Sika Center Panamá, inicio">
+            <a class="brand" href="sika-center-david.html" aria-label="Sika Center Panamá, inicio">
                 <span class="sucursal">Sika Center David </span>
             </a>
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
@@ -487,7 +710,7 @@ img { display: block; max-width: 100%; }
             </button>
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a class="is-active" href="#productos">Productos</a>
-                <a href="#nosotros">Nosotros</a>
+                <a href="nosotros.html">Nosotros</a>
                 <a href="contactos.html">Contactos</a>
             </nav>
         </div>
@@ -659,15 +882,15 @@ img { display: block; max-width: 100%; }
                     <div class="solution-pagination"><span class="is-current">01</span><i></i><span>03</span></div>
                 </div>
                 <div class="solution-cards">
-                    <a class="solution-card solution-card--one" href="#productos">
+                    <a class="solution-card solution-card--one">
                         <span class="solution-card__number">01 — CONSTRUYE</span><span class="solution-card__arrow">↗</span>
                         <div><small>PARA EMPEZAR CON BUEN PIE</small><h3>Construcción<br>y obra gris</h3></div>
                     </a>
-                    <a class="solution-card solution-card--two" href="#productos">
+                    <a class="solution-card solution-card--two">
                         <span class="solution-card__number">02 — PROTEGE</span><span class="solution-card__arrow">↗</span>
                         <div><small>CUIDA LO QUE YA CONSTRUISTE</small><h3>Impermeabiliza<br>y repara</h3></div>
                     </a>
-                    <a class="solution-card solution-card--three" href="#productos">
+                    <a class="solution-card solution-card--three">
                         <span class="solution-card__number">03 — RENUEVA</span><span class="solution-card__arrow">↗</span>
                         <div><small>HAZ ESPACIO PARA ALGO NUEVO</small><h3>Acabados<br>y remodelación</h3></div>
                     </a>
@@ -679,13 +902,13 @@ img { display: block; max-width: 100%; }
             <div class="container about-layout">
                 <div class="about-visual">
                     <div class="about-photo"></div>
-                    <div class="about-stamp"><span>SIKA</span><strong>Más que<br>productos,<br>un equipo.</strong><i>✳</i></div>
+                    <div class="about-stamp"><span>LyL</span><strong>Más que<br>productos,<br>un equipo.</strong><i>✳</i></div>
                     <span class="about-caption">A TU LADO EN CADA PASO <b>—</b> PANAMÁ</span>
                 </div>
                 <div class="about-copy">
                     <p class="eyebrow"><span></span> CERCA DE TI, CERCA DE TU OBRA</p>
                     <h2>Construir se siente mejor <em>cuando no lo haces solo.</em></h2>
-                    <p>En Sika Center Panamá creemos que detrás de cada proyecto hay una idea que merece hacerse realidad. Por eso combinamos productos de calidad con atención cercana y asesoría práctica.</p>
+                    <p>En Grupo LyL creemos que detrás de cada proyecto hay una idea que merece hacerse realidad. Por eso combinamos productos de calidad con atención cercana y asesoría práctica.</p>
                     <div class="about-points">
                         <div><span>01</span><p><strong>Escuchamos tu proyecto</strong><small>Primero entendemos lo que necesitas.</small></p></div>
                         <div><span>02</span><p><strong>Te orientamos sin complicarte</strong><small>Opciones claras para avanzar seguro.</small></p></div>
@@ -709,8 +932,8 @@ img { display: block; max-width: 100%; }
     <footer class="site-footer">
         <div class="container footer-main">
             <div class="footer-brand">
-                <a class="brand brand--footer" href="#inicio" aria-label="Sika Center Panamá, inicio">
-                    <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Sika" width="64" height="64">
+                <a class="brand brand--footer" href="#inicio" aria-label="Grupo LyL, inicio">
+                    <img src="Sika_NoClaim_pos_rgb_mobile.webp" alt="Grupo LyL" width="64" height="64">
                     <span class="brand__text">Grupo LyL</span>
                 </a>
                 <p>Construimos confianza.<br>En cada proyecto, en cada detalle.</p>
@@ -719,7 +942,7 @@ img { display: block; max-width: 100%; }
             <div class="footer-column"><strong>HABLEMOS</strong><a href="contactos.html">Contáctanos</a><a href="#asesoria">Asesoría</a><a href="#inicio">Volver arriba ↑</a></div>
             <div class="footer-social"><strong>SÍGUENOS</strong><a href="contactos.html" aria-label="Instagram">ig <span>↗</span></a><a href="contactos.html" aria-label="Facebook">fb <span>↗</span></a></div>
         </div>
-        <div class="container footer-bottom"><span>© <span id="current-year"></span> Sika Center Panamá. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas. <b>✳</b></span></div>
+        <div class="container footer-bottom"><span>© <span id="current-year"></span> Grupo LyL. Todos los derechos reservados.</span><span>Hecho para construir cosas buenas. <b>✳</b></span></div>
     </footer>
 
     <div class="quote-backdrop" data-close-quote></div>
